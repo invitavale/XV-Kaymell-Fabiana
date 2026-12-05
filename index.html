@@ -23,10 +23,10 @@
     <meta name="twitter:image" content="http://invitavale.com/XV-Kaymell-Fabiana/og-image.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-    <link rel="preload" as="image" href="foto-kaymell.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="portada-kaymell.jpg">
     <link rel="preload" as="image" href="puerta-portico.webp">
-    <link rel="stylesheet" href="CCSB.css?v=40">
+    <link rel="stylesheet" href="CCSB.css?v=44">
         <style>
         /* Carrusel: 3 imágenes simultáneamente con foto central destacada */
         .carousel-track-container {
@@ -157,7 +157,7 @@
 
     </style>
 </head>
-<body>
+<body data-iv-evento="xv-kaymell-fabiana" data-iv-fecha="2027-01-16T18:30:00-04:00">
     <div class="main-center">
         <!-- Entrada con video: el toque inicia el video y la música (requisito de Safari/iOS) -->
         <div id="introGate" class="intro-gate" role="button" tabindex="0" aria-label="Toca para abrir la invitación">
@@ -209,25 +209,34 @@
             <audio id="bgMusic" src="musica.mp3" preload="auto" loop playsinline></audio>
         </div>
 
-        <!-- Hero Section: portada con la foto a pantalla completa -->
-        <div class="hero-section hero-names-cover hero-photo-cover">
-            <img class="cover-bg" src="foto-kaymell.jpg" alt="Kaymell Fabiana">
-            <div class="cover-shade" aria-hidden="true"></div>
-            <div class="hero-frame" aria-hidden="true"></div>
-            <img class="hero-bf hero-bf-1" src="mariposa.webp" alt="" aria-hidden="true">
-            <img class="hero-bf hero-bf-2" src="mariposa.webp" alt="" aria-hidden="true">
-            <div class="hero-content">
-                <div class="hero-text cover-text">
-                    <p class="cover-kicker">Mis XV Años</p>
-                    <h1 class="cover-names">
-                        <span class="n">Kaymell</span>
-                        <span class="n">Fabiana</span>
-                    </h1>
-                    <div class="cover-date"><span>Sábado</span><strong>16 · 01 · 2027</strong><span>6:30 p.m.</span></div>
-                    <div class="scroll-indicator" aria-label="Desliza hacia abajo para ver la invitación">
-                        <p class="scroll-hint">Desliza hacia abajo</p>
-                        
-                    </div>
+        <!-- Hero Section: portada ilustrada (imagen completa, con mariposa y brillos animados) -->
+        <div class="hero-section hero-art-cover">
+            <div class="art-stage">
+                <img class="art-bg" src="portada-kaymell.jpg" alt="">
+                <img class="art-bf" src="mariposa.webp" alt="" aria-hidden="true">
+                <div class="art-stars" aria-hidden="true">
+                <span class="hs" style="left:13%;top:9%;--s:14px;--d:-0s;--t:3.4s"></span>
+                <span class="hs" style="left:71%;top:7%;--s:10px;--d:-1.2s;--t:4.1s"></span>
+                <span class="hs" style="left:89%;top:22%;--s:16px;--d:-0.4s;--t:3.7s"></span>
+                <span class="hs" style="left:24%;top:28%;--s:9px;--d:-2.1s;--t:4.6s"></span>
+                <span class="hs" style="left:80%;top:37%;--s:12px;--d:-0.9s;--t:3.2s"></span>
+                <span class="hs" style="left:9%;top:44%;--s:11px;--d:-1.7s;--t:4.3s"></span>
+                <span class="hs" style="left:90%;top:52%;--s:9px;--d:-2.6s;--t:3.9s"></span>
+                <span class="hs" style="left:17%;top:63%;--s:13px;--d:-0.2s;--t:3.5s"></span>
+                <span class="hs" style="left:73%;top:66%;--s:10px;--d:-1.5s;--t:4.8s"></span>
+                <span class="hs" style="left:11%;top:79%;--s:15px;--d:-2.9s;--t:3.6s"></span>
+                <span class="hs" style="left:86%;top:82%;--s:11px;--d:-0.7s;--t:4.2s"></span>
+                <span class="hs" style="left:36%;top:90%;--s:9px;--d:-1.9s;--t:3.8s"></span>
+                <span class="hs" style="left:59%;top:19%;--s:8px;--d:-3.1s;--t:4.4s"></span>
+                <span class="hs" style="left:47%;top:74%;--s:8px;--d:-2.4s;--t:3.3s"></span>
+                </div>
+                <div class="art-txt">
+                    <p class="at-kicker">Mis XV Años</p>
+                    <h1 class="at-names"><span class="at-n1">Kaymell</span><span class="at-n2">Fabiana</span></h1>
+                    <div class="at-date"><span class="at-day">Sábado</span><strong>16 · 01 · 2027</strong><span class="at-time">6:30 p.m.</span></div>
+                    <p class="at-ref">2 Corintios 9:7</p>
+                    <p class="at-verse">“Cada uno debe dar según lo que haya decidido en su corazón, no de mala gana ni por obligación, porque Dios ama al que da con alegría.”</p>
+                    <span class="at-chev" aria-label="Desliza hacia abajo"><svg viewBox="0 0 40 40" fill="none"><path d="M10 9l10 10 10-10M10 21l10 10 10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </div>
             </div>
         </div>
@@ -333,14 +342,15 @@
             <div class="gifts-container gold-card gc-narrow">
 <img class="corner corner-tl" src="flor-esquina.png" alt="" aria-hidden="true"><img class="corner corner-br" src="flor-esquina.png" alt="" aria-hidden="true"><img class="butterfly bf-1 bf-a" src="mariposa.webp" alt="" aria-hidden="true"><img class="butterfly bf-2 bf-a" src="mariposa.webp" alt="" aria-hidden="true">
 
-                <h2 class="section-title">Regalos</h2>
-                <p class="section-subtitle gift-presence">Tu presencia es nuestro mejor regalo.<br>Lo más importante para mí es compartir esta noche tan especial contigo.</p>
+                <h2 class="section-title">Wish List</h2>
+                <p class="section-subtitle gift-verse">“Cada uno debe dar según lo que haya decidido en su corazón, no de mala gana ni por obligación, porque Dios ama al que da con alegría.”<span class="gift-verse-ref">2 Corintios 9:7</span></p>
 
                 <div class="gift-icon modern-icon">
                     <img src="icono-regalo.png" alt="Regalo" class="icon-img">
                 </div>
 
-                <button class="btn-wedding" onclick="showGifts()">Ver sugerencias</button>
+                <p class="gift-mine" id="giftMine" hidden></p>
+                <button class="btn-wedding" onclick="showGifts()">Ver mi Wish List</button>
 
             </div>
         </section>
@@ -377,38 +387,54 @@
 
         <!-- Modal Dress Code -->
         <div id="dresscodeModal" class="modal-overlay" onclick="closeDressCodeModal(event)">
-            <div class="dresscode-modal" onclick="event.stopPropagation()">
+            <div class="dresscode-modal dress-modal" onclick="event.stopPropagation()">
                 <button class="modal-close" onclick="closeDressCodeModal()" aria-label="Cerrar">&times;</button>
                 <h2 class="modal-title-dark">Código de Vestimenta</h2>
-                <p class="modal-dress">Formal o Semi-formal</p>
-                <p class="modal-text-dark">Los colores <strong>dorado</strong> y <strong>rosado</strong> están reservados exclusivamente para la quinceañera.</p>
-                <div class="dresscode-colors">
-                    <div class="color-swatch">
-                        <span class="color-dot color-dot-gold" title="No dorado"></span>
-                        <small>Dorado</small>
+                <img class="dress-photo" src="vestimenta.jpg" alt="Damas con vestido negro y caballeros con pantalón negro y camisa blanca" loading="lazy">
+                <div class="dress-rules">
+                    <div class="dress-rule">
+                        <span class="dress-dot dress-dot-black" aria-hidden="true"></span>
+                        <div><strong>Damas</strong><p>Vestido negro</p></div>
                     </div>
-                    <div class="color-swatch">
-                        <span class="color-dot color-dot-pink" title="No rosado"></span>
-                        <small>Rosado</small>
+                    <div class="dress-rule">
+                        <span class="dress-dot dress-dot-bw" aria-hidden="true"></span>
+                        <div><strong>Caballeros</strong><p>Pantalón negro y camisa blanca</p></div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Modal Sugerencias de regalo -->
-        <div id="giftsModal" class="modal-overlay" onclick="closeGiftsModal()">
-            <div class="dresscode-modal gift-modal" onclick="event.stopPropagation()">
-                <button class="modal-close" onclick="closeGiftsModal()" aria-label="Cerrar">&times;</button>
-                <h2 class="modal-title-dark">Sugerencias de Regalo</h2>
-                <p class="modal-text-dark">Si deseas tener un detalle conmigo, estas son algunas opciones de regalo o certificado de regalo:</p>
-                <ul class="gift-stores">
-                    <li>Stradivarius</li>
-                    <li>Zara</li>
-                    <li>Bershka</li>
-                    <li>NYX Cosmetics</li>
-                    <li>Victoria's Secret</li>
-                </ul>
-                <p class="gift-thanks">¡Gracias por tu cariño!</p>
+        <!-- Modal Wish List (se guarda en Supabase con el nombre del invitado) -->
+        <div id="giftsModal" class="modal-overlay wl-overlay" onclick="closeGiftsModal()">
+            <div class="wl-sheet" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="wlTitle">
+                <button class="modal-close wl-close" onclick="closeGiftsModal()" aria-label="Cerrar">&times;</button>
+                <div class="wl-scroll" id="wlScroll">
+                    <header class="wl-head">
+                        <p class="wl-kicker">Kaymell Fabiana</p>
+                        <h2 class="wl-title" id="wlTitle">Wish List</h2>
+                        <p class="wl-intro">Elige todo lo que quieras regalarme y escribe tu nombre para que quede guardado.</p>
+                    </header>
+                    <div id="wlList" class="wl-list" aria-live="polite"><p class="wl-loading">Cargando la lista…</p></div>
+                    <div class="wl-notes">
+                        <p>Aún así, puedes traer alguna otra cosa que no esté en la lista y regalarle a la festejada algo diferente según sus gustos.</p>
+                        <p>Si no es posible llevar un regalo, no hay inconveniente; lo importante es que puedas asistir y disfrutar de una experiencia igual de divertida, entretenida e inolvidable junto a la festejada.</p>
+                        <p class="wl-verse">“Dios ama al que da con alegría.” <span>2 Corintios 9:7</span></p>
+                    </div>
+                </div>
+                <form class="wl-bar" id="wlBar" hidden>
+                    <p class="wl-bar-sel" id="wlSel"></p>
+                    <div class="wl-bar-row">
+                        <input id="wlName" type="text" maxlength="60" autocomplete="name" placeholder="Tu nombre" aria-label="Tu nombre" required>
+                        <button type="submit" class="wl-btn" id="wlSubmit">Apartar</button>
+                    </div>
+                    <p class="wl-err" id="wlErr" role="alert"></p>
+                </form>
+                <div class="wl-done" id="wlDone" hidden>
+                    <div class="wl-done-icon" aria-hidden="true">♥</div>
+                    <h3 id="wlDoneTitle">¡Gracias!</h3>
+                    <p id="wlDoneText"></p>
+                    <button type="button" class="wl-btn" id="wlDoneBtn">Listo</button>
+                </div>
             </div>
         </div>
 
@@ -429,6 +455,7 @@
             } catch(e) {}
         })();
         </script>
-        <script src="JAVAB.js?v=40" defer></script>
+        <script src="https://invitavale.com/Administraci-n/assets/invitavale-rsvp.js" defer></script>
+        <script src="JAVAB.js?v=42" defer></script>
 </body>
 </html>

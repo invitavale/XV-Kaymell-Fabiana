@@ -441,15 +441,248 @@ function closeDressCodeModal() {
     }
 }
 
-function showGifts() {
+// ------------------------------------------------------------------
+// Wish List: cada invitado elige y escribe su nombre; se guarda en
+// Supabase (gift_items / gift_claims) con el script de Invitavale.
+// Sin límite para el invitado: cada marca tiene 50 cupos internos
+// (zara-1…zara-50) y nunca se muestra como "tomado".
+// ------------------------------------------------------------------
+const WL_REF = 'xv-kaymell-fabiana';
+const WL_KEY = 'wl-' + WL_REF;
+const WL_CATS = [
+    { titulo: 'Tarjetas de regalo', items: [
+        { id: 'zara', nombre: 'Zara', img: 'regalo-zara.webp', cupos: 50 },
+        { id: 'forever21', nombre: 'Forever 21', img: 'regalo-forever21.webp', cupos: 50 },
+        { id: 'stradivarius', nombre: 'Stradivarius', img: 'regalo-stradivarius.webp', cupos: 50 },
+        { id: 'bershka', nombre: 'Bershka', img: 'regalo-bershka.webp', cupos: 50 },
+        { id: 'hm', nombre: 'H&M', img: 'regalo-hm.webp', cupos: 50 },
+        { id: 'sephora', nombre: 'Sephora', img: 'regalo-sephora.webp', cupos: 50 }
+    ]},
+    { titulo: 'Accesorios', items: [
+        { id: 'pandora', nombre: 'Pandora', img: 'regalo-pandora.webp', cupos: 50 },
+        { id: 'steelove', nombre: 'Steelove', img: 'regalo-steelove.webp', cupos: 50 },
+        { id: 'swarovski', nombre: 'Swarovski', img: 'regalo-swarovski.webp', cupos: 50 },
+        { id: 'kb', nombre: 'KB', img: 'regalo-kb.webp', cupos: 50 }
+    ]},
+    { titulo: 'Perfumes y cremas', items: [
+        { id: 'bbw', nombre: 'Bath & Body Works', img: 'regalo-bbw.webp', cupos: 50 },
+        { id: 'vs', nombre: "Victoria's Secret", img: 'regalo-vs.webp', cupos: 50 },
+        { id: 'loccitane', nombre: "L'Occitane", img: 'regalo-loccitane.webp', cupos: 50 }
+    ]},
+    { titulo: 'Carteras', nota: '¡Le encantan!', items: [
+        { id: 'carteras', nombre: 'Carteras', img: 'regalo-carteras.webp', cupos: 50 }
+    ]},
+    { titulo: 'Algo diferente', items: [
+        { id: 'sorpresa', nombre: 'Un regalo sorpresa', img: '', cupos: 50,
+          desc: 'Algo que no está en la lista, según sus gustos' }
+    ]}
+];
+
+const WL = { tomados: new Set(), sel: new Set(), cargado: false, enviando: false };
+const wl$ = (id) => document.getElementById(id);
+
+function wlItems() { return WL_CATS.flatMap((c) => c.items); }
+function wlLibres(it) {
+    const out = [];
+    for (let n = 1; n <= it.cupos; n++) {
+        const id = it.id + '-' + n;
+        if (!WL.tomados.has(id)) out.push(id);
+    }
+    return out;
+}
+function wlLeerMio() {
+    try { return JSON.parse(localStorage.getItem(WL_KEY) || 'null'); } catch (e) { return null; }
+}
+function wlGuardarMio(data) {
+    try { localStorage.setItem(WL_KEY, JSON.stringify(data)); } catch (e) {}
+}
+function wlEsc(t) {
+    return String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function wlApi() {
+    const api = window.InvitavaleRSVP;
+    return api && api.regalos ? api : null;
+}
+function wlNombreInvitado() {
+    const api = window.InvitavaleRSVP;
+    if (!api) return '';
+    if (api.miembro && api.miembro.nombre) return api.miembro.nombre;
+    if (api.invitado && api.invitado.nombre) return api.invitado.nombre;
+    return '';
+}
+
+async function wlCargar() {
+    const api = wlApi();
+    if (!api) throw new Error('sin-script');
+    const lista = await api.regalos.tomados(WL_REF);
+    WL.tomados = new Set(Array.isArray(lista) ? lista : []);
+    WL.cargado = true;
+}
+
+function wlPintar() {
+    const box = wl$('wlList');
+    if (!box) return;
+    const mio = wlLeerMio();
+    const mios = new Set(mio && mio.marcas ? mio.marcas : []);
+    box.innerHTML = WL_CATS.map((cat) => `
+        <section class="wl-cat">
+            <h3 class="wl-cat-title">${wlEsc(cat.titulo)}${cat.nota ? ` <em>${wlEsc(cat.nota)}</em>` : ''}</h3>
+            <div class="wl-grid${cat.items.length === 1 ? ' wl-grid-one' : ''}">
+                ${cat.items.map((it) => {
+                    const sel = WL.sel.has(it.id);
+                    const esMio = mios.has(it.id);
+                    const estado = esMio ? 'Lo elegiste tú ♥' : sel ? 'Elegido ✓' : 'Toca para elegir';
+                    const media = it.img
+                        ? `<img src="${it.img}" alt="" loading="lazy">`
+                        : `<span class="wl-surprise" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64" fill="none"><rect x="10" y="26" width="44" height="30" rx="4" fill="#D98FA3"/><rect x="6" y="18" width="52" height="10" rx="3" fill="#A95F73"/><rect x="29" y="18" width="6" height="38" fill="#FFF9F2"/><path d="M32 18c-4-9-15-10-15-3 0 4 8 4 15 3zm0 0c4-9 15-10 15-3 0 4-8 4-15 3z" fill="#A95F73"/><text x="32" y="48" text-anchor="middle" font-family="Playfair Display,serif" font-size="14" fill="#FFF9F2">?</text></svg></span>`;
+                    return `<button type="button" class="wl-item${sel ? ' is-sel' : ''}${esMio ? ' is-mine' : ''}"
+                        data-wl="${it.id}" aria-pressed="${sel}">
+                        <span class="wl-check" aria-hidden="true">✓</span>
+                        <span class="wl-media">${media}</span>
+                        <span class="wl-name">${wlEsc(it.nombre)}</span>
+                        ${it.desc ? `<span class="wl-desc">${wlEsc(it.desc)}</span>` : ''}
+                        <span class="wl-state">${estado}</span>
+                    </button>`;
+                }).join('')}
+            </div>
+        </section>`).join('');
+    wlBarra();
+}
+
+function wlBarra() {
+    const bar = wl$('wlBar');
+    if (!bar) return;
+    const nombres = wlItems().filter((it) => WL.sel.has(it.id)).map((it) => it.nombre);
+    bar.hidden = nombres.length === 0;
+    wl$('wlSel').textContent = nombres.length ? 'Tu regalo: ' + nombres.join(', ') : '';
+    const inp = wl$('wlName');
+    if (inp && !inp.value) {
+        const mio = wlLeerMio();
+        inp.value = wlNombreInvitado() || (mio && mio.nombre) || '';
+    }
+}
+
+function wlToggle(id) {
+    if (WL.enviando) return;
+    const mio = wlLeerMio();
+    if (mio && (mio.marcas || []).includes(id) && !WL.sel.has(id)) {
+        showToast('Ya lo apartaste', 'Este regalo ya está a tu nombre. ¡Gracias!');
+        return;
+    }
+    if (WL.sel.has(id)) WL.sel.delete(id); else WL.sel.add(id);
+    wl$('wlErr').textContent = '';
+    wlPintar();
+}
+
+async function wlEnviar(e) {
+    e.preventDefault();
+    if (WL.enviando) return;
+    const err = wl$('wlErr');
+    const nombre = (wl$('wlName').value || '').trim();
+    if (nombre.length < 2) { err.textContent = 'Escribe tu nombre para apartar el regalo.'; wl$('wlName').focus(); return; }
+    const api = wlApi();
+    if (!api) { err.textContent = 'No pudimos conectar. Revisa tu internet e inténtalo otra vez.'; return; }
+    const elegidos = wlItems().filter((it) => WL.sel.has(it.id));
+    if (!elegidos.length) return;
+
+    WL.enviando = true;
+    const btn = wl$('wlSubmit'); btn.disabled = true; btn.textContent = 'Guardando…';
+    err.textContent = '';
+    const logrados = [], sinCupo = [];
+    try {
+        await wlCargar();
+        for (const it of elegidos) {
+            let ok = false;
+            // si otra persona tomó el cupo justo antes, se prueba con el siguiente
+            for (let intento = 0; intento < 3 && !ok; intento++) {
+                const libre = wlLibres(it)[0];
+                if (!libre) break;
+                const r = await api.regalos.elegir(WL_REF, [libre], nombre);
+                if (r && r.ok === false) throw new Error(r.reason || 'error');
+                if (r && Array.isArray(r.claimed) && r.claimed.includes(libre)) ok = true;
+                WL.tomados.add(libre);
+            }
+            (ok ? logrados : sinCupo).push(it);
+        }
+    } catch (ex) {
+        console.warn('[Wish List]', ex);
+        err.textContent = ex && ex.message === 'bad_name'
+            ? 'Revisa tu nombre (máximo 60 letras).'
+            : 'No se pudo guardar. Revisa tu conexión e inténtalo otra vez.';
+    }
+    WL.enviando = false; btn.disabled = false; btn.textContent = 'Apartar';
+
+    if (logrados.length) {
+        const mio = wlLeerMio() || { marcas: [] };
+        mio.nombre = nombre;
+        mio.marcas = Array.from(new Set([...(mio.marcas || []), ...logrados.map((it) => it.id)]));
+        wlGuardarMio(mio);
+        WL.sel.clear();
+        wlMostrarGracias(nombre, logrados, sinCupo);
+        wlResumen();
+    } else if (sinCupo.length && !err.textContent) {
+        err.textContent = 'No se pudo guardar. Inténtalo otra vez.';
+        sinCupo.forEach((it) => WL.sel.delete(it.id));
+    }
+    wlPintar();
+}
+
+function wlMostrarGracias(nombre, logrados, sinCupo) {
+    const done = wl$('wlDone');
+    wl$('wlDoneTitle').textContent = '¡Gracias, ' + nombre.split(' ')[0] + '!';
+    let txt = 'Apartaste: ' + logrados.map((it) => it.nombre).join(', ') + '. Kaymell lo va a amar ♥';
+    if (sinCupo.length) txt += ' (No se pudo guardar: ' + sinCupo.map((it) => it.nombre).join(', ') + '. Inténtalo otra vez.)';
+    wl$('wlDoneText').textContent = txt;
+    done.hidden = false;
+}
+
+function wlResumen() {
+    const el = wl$('giftMine');
+    const mio = wlLeerMio();
+    if (!el) return;
+    if (!mio || !mio.marcas || !mio.marcas.length) { el.hidden = true; return; }
+    const nombres = wlItems().filter((it) => mio.marcas.includes(it.id)).map((it) => it.nombre);
+    el.textContent = 'Tu regalo: ' + nombres.join(', ') + ' ♥';
+    el.hidden = false;
+}
+
+async function showGifts() {
     const modal = document.getElementById('giftsModal');
-    if (modal) modal.style.display = 'flex';
+    if (!modal) return;
+    modal.style.display = 'flex';
+    document.body.classList.add('wl-open');
+    wl$('wlDone').hidden = true;
+    wlPintar();
+    try {
+        if (window.InvitavaleRSVP && window.InvitavaleRSVP.listo) {
+            await Promise.race([window.InvitavaleRSVP.listo, new Promise((r) => setTimeout(r, 4000))]);
+        }
+        await wlCargar();
+        wlPintar();
+    } catch (ex) {
+        console.warn('[Wish List]', ex);
+        if (!WL.cargado) wlPintar();
+    }
 }
 
 function closeGiftsModal() {
     const modal = document.getElementById('giftsModal');
     if (modal) modal.style.display = 'none';
+    document.body.classList.remove('wl-open');
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    const list = wl$('wlList');
+    if (list) list.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-wl]');
+        if (b && !b.disabled) wlToggle(b.getAttribute('data-wl'));
+    });
+    const bar = wl$('wlBar');
+    if (bar) bar.addEventListener('submit', wlEnviar);
+    const ok = wl$('wlDoneBtn');
+    if (ok) ok.addEventListener('click', () => { wl$('wlDone').hidden = true; });
+    wlResumen();
+});
 
 function copyAccount() {
     const number = '776023806';
@@ -493,7 +726,7 @@ document.addEventListener('keydown', (e) => {
 
 function confirmAttendance() {
     const message = 'Hola, confirmo mi asistencia a los XV años de Kaymell Fabiana el sábado 16 de enero de 2027 💗✨';
-    window.open('https://wa.me/18098488630?text=' + encodeURIComponent(message), '_blank');
+    window.open('https://wa.me/18295660508?text=' + encodeURIComponent(message), '_blank');
 }
 
 // Sistema de Toast
