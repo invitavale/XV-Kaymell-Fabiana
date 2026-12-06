@@ -461,8 +461,7 @@ const WL_CATS = [
     { titulo: 'Accesorios', items: [
         { id: 'pandora', nombre: 'Pandora', img: 'regalo-pandora.webp', cupos: 50 },
         { id: 'steelove', nombre: 'Steelove', img: 'regalo-steelove.webp', cupos: 50 },
-        { id: 'swarovski', nombre: 'Swarovski', img: 'regalo-swarovski.webp', cupos: 50 },
-        { id: 'kb', nombre: 'KB', img: 'regalo-kb.webp', cupos: 50 }
+        { id: 'swarovski', nombre: 'Swarovski', img: 'regalo-swarovski.webp', cupos: 50 }
     ]},
     { titulo: 'Perfumes y cremas', items: [
         { id: 'bbw', nombre: 'Bath & Body Works', img: 'regalo-bbw.webp', cupos: 50 },
