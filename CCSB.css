@@ -3157,3 +3157,43 @@ html:not(.intro-done) .art-txt > * { animation-play-state: paused; }
 .at-date { gap: 2.6cqw; }
 .at-ref { font-size: 3.3cqw; }
 .at-verse { font-size: 3.55cqw; width: 62%; }
+
+
+/* ===== v45: mensaje de invitación que se escribe solo ===== */
+.message-section {
+    background-color: #FDF1F4 !important;
+    padding: 4rem 1.25rem !important;
+    display: flex; justify-content: center;
+}
+.message-card { width: 100%; text-align: center; padding-top: 2.6rem !important; padding-bottom: 2.6rem !important; }
+.msg-icon { width: 54px; margin: 0 auto 1.1rem; color: #A95F73; }
+.msg-icon svg { display: block; width: 100%; }
+.msg-text {
+    position: relative;
+    max-width: 30rem; margin: 0 auto;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600;
+    font-size: clamp(1.25rem, 4.6vw, 1.5rem); line-height: 1.6;
+    color: #6E3A47;
+    text-wrap: pretty;
+}
+/* el texto completo reserva el espacio; el que se escribe va encima */
+.msg-ghost { visibility: hidden; }
+.msg-live { position: absolute; inset: 0; }
+.msg-live .msg-ch { opacity: 0; position: relative; }
+.msg-live .msg-ch.on { animation: msg-ch 0.35s ease both; }
+@keyframes msg-ch { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: none; } }
+/* cursor que parpadea detrás de la última letra */
+.msg-live .msg-ch.is-cur::after {
+    content: ""; position: absolute;
+    right: -3px; top: 0.18em; width: 2px; height: 1.05em;
+    background: #A95F73;
+    animation: msg-blink 0.9s steps(1) infinite;
+}
+.msg-text.is-done .msg-ch.is-cur::after { animation: msg-blink 0.9s steps(1) 4 forwards; }
+@keyframes msg-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+/* sin JavaScript o con movimiento reducido: el texto se ve completo */
+html:not(.js-msg) .msg-ghost { visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+    .msg-ghost { visibility: visible !important; }
+    .msg-live { display: none; }
+}

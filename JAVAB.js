@@ -1088,3 +1088,65 @@ function showToast(title, message) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initIntro);
     else initIntro();
 })();
+
+// ------------------------------------------------------------------
+// Mensaje de invitación: se escribe letra por letra cuando aparece.
+// ------------------------------------------------------------------
+(function () {
+    const p = document.getElementById('msgText');
+    if (!p) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('js-msg');
+    const ghost = p.querySelector('.msg-ghost');
+    const live = p.querySelector('.msg-live');
+    const text = ghost.textContent;
+    let started = false;
+
+    // todas las letras quedan colocadas desde el inicio (invisibles), así
+    // las líneas no se mueven mientras se "escribe"
+    const chars = Array.from(text).map((ch) => {
+        const s = document.createElement('span');
+        s.className = 'msg-ch';
+        s.textContent = ch;
+        live.appendChild(s);
+        return s;
+    });
+
+    function type() {
+        if (started) return;
+        started = true;
+        let i = 0;
+        chars[0].classList.add('is-cur');
+        function step() {
+            if (i >= chars.length) { p.classList.add('is-done'); return; }
+            const el = chars[i];
+            if (i > 0) chars[i - 1].classList.remove('is-cur');
+            el.classList.add('on', 'is-cur');
+            const ch = text[i++];
+            // pausas naturales en comas y puntos, como alguien escribiendo
+            let wait = 34 + Math.random() * 30;
+            if (ch === ',') wait = 260;
+            else if (ch === '.') wait = 520;
+            else if (ch === ' ') wait = 45;
+            setTimeout(step, wait);
+        }
+        setTimeout(step, 700);
+    }
+
+    function arm() {
+        if (!('IntersectionObserver' in window)) { type(); return; }
+        const io = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) { io.disconnect(); type(); }
+        }, { threshold: 0.45 });
+        io.observe(p);
+    }
+    // espera a que el invitado pase la portada de entrada
+    const root = document.documentElement;
+    if (root.classList.contains('intro-done') || !document.getElementById('introGate')) arm();
+    else {
+        const mo = new MutationObserver(() => {
+            if (root.classList.contains('intro-done')) { mo.disconnect(); arm(); }
+        });
+        mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+    }
+})();
