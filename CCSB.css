@@ -3197,3 +3197,6 @@ html:not(.js-msg) .msg-ghost { visibility: visible; }
     .msg-ghost { visibility: visible !important; }
     .msg-live { display: none; }
 }
+
+/* ===== v46: el mensaje de invitación respeta los saltos de párrafo ===== */
+.msg-text { white-space: pre-line; }
